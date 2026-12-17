@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Поездка в Суздаль — Casa Russa a Roma · Livello B1</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- pdfmake (поддерживает кириллицу из коробки со встроенным Roboto) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.min.js"></script>
+  <!-- docx.js для экспорта в .docx -->
+  <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+  <!-- xlsx-js-style для экспорта в .xlsx со стилями, границами, переносом текста и rich-text форматированием -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+
+  <style>
+    html {
+      font-size: 20px;
+      box-sizing: border-box;
+    }
+    *, *::before, *::after {
+      box-sizing: inherit;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f8f7fc;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      color: #18181b;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       ИЗОЛЯЦИЯ СТИЛЕЙ ДЛЯ TILDA / POPUP / GITHUB PAGES
+       ===================================================================== */
+    #rus-trainer-tilda-widget {
+      --cr-indigo: #26008C;
+      --cr-indigo-hover: #1b0066;
+      --cr-indigo-soft: #f3f0ff;
+      --cr-gold: #C59B27;
+      --cr-gold-soft: #fdf8ea;
+      --cr-crimson: #9E1B24;
+      --cr-crimson-soft: #fdf2f3;
+      --cr-bg: #f8f7fc;
+      --cr-card: #ffffff;
+      --cr-text: #18181b;
+      --cr-muted: #52525b;
+      --cr-border: #e4e1f0;
+      --cr-green: #15803d;
+      --cr-green-soft: #f0fdf4;
+
+      font-family: Georgia, "Times New Roman", Times, serif;
+      color: var(--cr-text);
+      background-color: var(--cr-bg);
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.9rem 4% 2.4rem 4%;
+      overflow-x: hidden;
+      overflow-wrap: break-word;
+      line-height: 1.55;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+
+    #rus-trainer-tilda-widget * {
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+
+    #rus-trainer-tilda-widget i.fa-solid,
+    #rus-trainer-tilda-widget i.fa-regular,
+    #rus-trainer-tilda-widget i.fa-brands {
+      font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands", sans-serif !important;
+      font-style: normal;
+    }
+
+    #rus-trainer-tilda-widget .cr-ru-normal,
+    #rus-trainer-tilda-widget .cr-ru-normal * {
+      font-style: normal !important;
+    }
+
+    #rus-trainer-tilda-widget .cr-hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       ПРИВЕТСТВЕННАЯ ШАПКА (.cr-welcome)
+       ===================================================================== */
+    #rus-trainer-tilda-widget .cr-welcome {
+      position: relative;
+      background: var(--cr-card);
+      border-radius: 14px;
+      border-top: 6px solid var(--cr-indigo);
+      box-shadow: 0 6px 24px rgba(38, 0, 140, 0.08);
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-welcome-pin {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--cr-crimson);
+      box-shadow: 0 2px 5px rgba(158, 27, 36, 0.4);
+    }
+
+    #rus-trainer-tilda-widget .cr-fairy-avatar {
+      flex: 0 0 88px;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--cr-gold);
+      background: var(--cr-gold-soft);
+    }
+
+    #rus-trainer-tilda-widget .cr-speech-bubble {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: var(--cr-gold-soft);
+      border: 2px solid var(--cr-gold);
+      border-radius: 12px;
+      padding: 0.85rem 1.05rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-bubble-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.3rem;
+      font-size: 0.66rem;
+      letter-spacing: 0.07em;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    #rus-trainer-tilda-widget .cr-brand-tag {
+      color: var(--cr-indigo);
+    }
+
+    #rus-trainer-tilda-widget .cr-teacher-tag {
+      color: #8a670f;
+    }
+
+    #rus-trainer-tilda-widget .cr-welcome-title {
+      margin: 0 0 0.25rem 0;
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--cr-indigo);
+      line-height: 1.25;
+    }
+
+    #rus-trainer-tilda-widget .cr-speech-text {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--cr-text);
+      line-height: 1.45;
+    }
+
+    /* =====================================================================
+       ПАНЕЛЬ НАВИГАЦИИ ПО ВКЛАДКАМ
+       ===================================================================== */
+    #rus-trainer-tilda-widget .cr-nav-bar {
+      background: var(--cr-card);
+      border: 1px solid var(--cr-border);
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(24, 24, 27, 0.05);
+      padding: 0.45rem 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      background: var(--cr-indigo-soft);
+      padding: 0.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--cr-border);
+      width: 100%;
+    }
+
+    #rus-trainer-tilda-widget .cr-tab-btn {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--cr-text);
+      font-size: 0.84rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    #rus-trainer-tilda-widget .cr-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--cr-indigo);
+    }
+
+    #rus-trainer-tilda-widget .cr-tab-btn.is-active {
+      background: var(--cr-indigo);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(38, 0, 140, 0.2);
+    }
+
+    #rus-trainer-tilda-widget .cr-vocab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.3rem;
+      height: 1.3rem;
+      padding: 0 0.35rem;
+      border-radius: 999px;
+      background: var(--cr-gold);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: bold;
+    }
+
+    /* =====================================================================
+       КНОПКИ И ОБЩИЕ ЭЛЕМЕНТЫ
+       ===================================================================== */
+    #rus-trainer-tilda-widget .cr-btn-primary {
+      background: var(--cr-indigo);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.8rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.15s;
+    }
+
+    #rus-trainer-tilda-widget .cr-btn-primary:hover {
+      background: var(--cr-indigo-hover);
+    }
+
+    #rus-trainer-tilda-widget .cr-btn-secondary {
+      background: var(--cr-indigo-soft);
+      color: var(--cr-indigo);
+      border: 1.5px solid var(--cr-indigo);
+      border-radius: 8px;
+      padding: 0.38rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    #rus-trainer-tilda-widget .cr-btn-secondary:hover {
+      background: var(--cr-indigo);
+      color: #ffffff;
+    }
+
+    #rus-trainer-tilda-widget .cr-btn-secondary:disabled,
+    #rus-trainer-tilda-widget .cr-btn-primary:disabled,
+    #rus-trainer-tilda-widget .cr-btn-ghost:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    #rus-trainer-tilda-widget .cr-btn-ghost {
+      background: #f4f4f5;
+      color: var(--cr-text);
+      border: 1px solid #d4d4d8;
+      border-radius: 8px;
+      padding: 0.38rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background 0.15s;
+    }
+
+    #rus-trainer-tilda-widget .cr-btn-ghost:hover {
+      background: #e4e4e7;
+    }
+
+    #rus-trainer-tilda-widget .cr-btn-danger {
+      background: var(--cr-crimson-soft);
+      color: var(--cr-crimson);
+      border: 1.5px solid var(--cr-crimson);
+      border-radius: 8px;
+      padding: 0.38rem 0.8rem;
+      font-size: 0.78rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-btn-danger:hover {
+      background: var(--cr-crimson);
+      color: #ffffff;
+    }
+
+    #rus-trainer-tilda-widget .cr-btn-export-pdf {
+      background: var(--cr-crimson);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.8rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-btn-export-pdf:hover {
+      background: #7e141b;
+    }
+
+    #rus-trainer-tilda-widget .cr-btn-export-docx {
+      background: var(--cr-indigo);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.8rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-btn-export-docx:hover {
+      background: var(--cr-indigo-hover);
+    }
+
+    #rus-trainer-tilda-widget .cr-btn-export-xlsx {
+      background: var(--cr-green);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.8rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-btn-export-xlsx:hover {
+      background: #166534;
+    }
+
+    #rus-trainer-tilda-widget .cr-stat-pill {
+      background: var(--cr-gold-soft);
+      border: 1.5px solid var(--cr-gold);
+      color: var(--cr-text);
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.76rem;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-mode-group {
+      display: inline-flex;
+      background: var(--cr-card);
+      border: 1px solid var(--cr-border);
+      padding: 0.18rem;
+      border-radius: 9px;
+      gap: 0.15rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--cr-muted);
+      font-size: 0.74rem;
+      font-weight: bold;
+      padding: 0.28rem 0.6rem;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    #rus-trainer-tilda-widget .cr-mode-btn.is-active {
+      background: var(--cr-indigo);
+      color: #ffffff;
+    }
+
+    #rus-trainer-tilda-widget .cr-font-btn {
+      background: var(--cr-indigo-soft);
+      color: var(--cr-indigo);
+      border: 1.5px solid var(--cr-indigo);
+      border-radius: 7px;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.75rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #rus-trainer-tilda-widget .cr-font-btn:hover {
+      background: var(--cr-indigo);
+      color: #ffffff;
+    }
+
+    /* =====================================================================
+       ВКЛАДКА 1: ТЕКСТ (STORYBOOK)
+       ===================================================================== */
+    #rus-trainer-tilda-widget .cr-text-toolbar {
+      background: var(--cr-gold-soft);
+      border: 1.5px solid var(--cr-gold);
+      border-radius: 12px;
+      padding: 0.7rem 0.9rem;
+      margin-bottom: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-text-hint {
+      flex: 1 1 280px;
+      min-width: 0;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: var(--cr-text);
+    }
+
+    #rus-trainer-tilda-widget .cr-text-hint p {
+      margin: 0;
+    }
+
+    #rus-trainer-tilda-widget .cr-text-hint .cr-it-sub {
+      font-size: 0.68rem;
+      color: var(--cr-muted);
+      font-style: italic;
+      margin-top: 0.2rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-card {
+      background: var(--cr-card);
+      border: 1px solid var(--cr-border);
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(24, 24, 27, 0.05);
+      padding: 1.15rem 1.3rem;
+      margin-bottom: 1.15rem;
+      overflow: visible;
+    }
+
+    #rus-trainer-tilda-widget .cr-storybook-header {
+      border-bottom: 2px solid var(--cr-indigo-soft);
+      padding-bottom: 0.65rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-story-title {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: var(--cr-indigo);
+    }
+
+    #rus-trainer-tilda-widget .cr-story-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.76rem;
+      color: var(--cr-muted);
+    }
+
+    #rus-trainer-tilda-widget .cr-story-body {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--cr-text);
+      min-height: 260px;
+      overflow: visible;
+    }
+
+    #rus-trainer-tilda-widget .cr-story-body p {
+      margin: 0 0 0.85rem 0;
+    }
+
+    #rus-trainer-tilda-widget .cr-interactive-word {
+      cursor: pointer;
+      border-radius: 5px;
+      padding: 1px 3px;
+      margin: 0 -2px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      display: inline;
+      font-style: normal;
+    }
+
+    #rus-trainer-tilda-widget .cr-interactive-word:hover {
+      background-color: var(--cr-indigo-soft);
+      color: var(--cr-indigo);
+    }
+
+    #rus-trainer-tilda-widget .cr-interactive-word.in-vocab {
+      background-color: var(--cr-gold-soft);
+      color: #785305;
+      box-shadow: 0 2px 0 0 var(--cr-gold);
+      font-weight: bold;
+    }
+
+    #rus-trainer-tilda-widget .cr-storybook-footer {
+      border-top: 2px solid var(--cr-indigo-soft);
+      padding-top: 0.75rem;
+      margin-top: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-page-dots {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 999px;
+      border: none;
+      background: #d4d0e6;
+      padding: 0;
+      cursor: pointer;
+      transition: width 0.2s, background 0.2s;
+    }
+
+    #rus-trainer-tilda-widget .cr-dot.is-active {
+      width: 1.5rem;
+      background: var(--cr-indigo);
+    }
+
+    @keyframes crPageNext {
+      0% { opacity: 0.25; transform: translateX(14px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes crPagePrev {
+      0% { opacity: 0.25; transform: translateX(-14px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    #rus-trainer-tilda-widget .cr-anim-next {
+      animation: crPageNext 0.24s ease-out forwards;
+    }
+    #rus-trainer-tilda-widget .cr-anim-prev {
+      animation: crPagePrev 0.24s ease-out forwards;
+    }
+
+    /* =====================================================================
+       КАСТОМНЫЙ ВЫПАДАЮЩИЙ СПИСОК (.cr-dropdown) ВМЕСТО <select>
+       ===================================================================== */
+    #rus-trainer-tilda-widget .cr-dropdown {
+      position: relative;
+      display: inline-block;
+      min-width: 9rem;
+      vertical-align: middle;
+      margin: 0 0.25rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-dd-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 2rem;
+      padding: 0.22rem 1.7rem 0.22rem 0.6rem;
+      background: var(--cr-bg);
+      border: 1.5px solid var(--cr-indigo);
+      border-radius: 7px;
+      text-align: left;
+      font-size: 0.86em;
+      font-weight: bold;
+      color: var(--cr-indigo);
+      cursor: pointer;
+      position: relative;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    #rus-trainer-tilda-widget .cr-dd-trigger::after {
+      content: "▾";
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--cr-indigo);
+      font-size: 0.85em;
+      pointer-events: none;
+    }
+
+    #rus-trainer-tilda-widget .cr-dd-menu {
+      display: none;
+      position: absolute;
+      left: 0;
+      top: calc(100% + 4px);
+      z-index: 999;
+      min-width: 10.5rem;
+      background: #ffffff;
+      border: 2px solid var(--cr-indigo);
+      border-radius: 9px;
+      box-shadow: 0 12px 28px rgba(24, 24, 27, 0.22);
+      max-height: 240px;
+      overflow-y: auto;
+      padding: 0.22rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-dd-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.42rem 0.6rem;
+      font-size: 0.86rem;
+      color: var(--cr-text);
+      cursor: pointer;
+      line-height: 1.3;
+      white-space: normal;
+    }
+
+    #rus-trainer-tilda-widget .cr-dd-option:hover {
+      background: var(--cr-indigo-soft);
+      color: var(--cr-indigo);
+    }
+
+    #rus-trainer-tilda-widget .cr-gap-input {
+      border: 1.5px solid var(--cr-indigo);
+      border-radius: 7px;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.88em;
+      font-weight: bold;
+      color: var(--cr-indigo);
+      background: #ffffff;
+      outline: none;
+      min-width: 8.5rem;
+      margin: 0 0.25rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-gap-input:focus {
+      border-color: var(--cr-gold);
+      box-shadow: 0 0 0 2px rgba(197, 155, 39, 0.25);
+    }
+
+    /* =====================================================================
+       ВКЛАДКА 2: ЗАДАНИЯ
+       ===================================================================== */
+    #rus-trainer-tilda-widget .cr-tasks-header {
+      background: var(--cr-card);
+      border: 1px solid var(--cr-border);
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      border-bottom: 2px solid var(--cr-indigo-soft);
+      padding-bottom: 0.65rem;
+      margin-bottom: 0.9rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--cr-indigo);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 0.22rem 0.55rem;
+      border-radius: 7px;
+    }
+
+    #rus-trainer-tilda-widget .cr-task-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: bold;
+      color: var(--cr-text);
+    }
+
+    #rus-trainer-tilda-widget .cr-q-block {
+      background: var(--cr-bg);
+      border: 1.5px solid var(--cr-border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.75rem;
+      line-height: 1.7;
+    }
+
+    #rus-trainer-tilda-widget .cr-q-block.is-correct {
+      border-color: var(--cr-green);
+      background: var(--cr-green-soft);
+    }
+
+    #rus-trainer-tilda-widget .cr-q-block.is-wrong {
+      border-color: var(--cr-crimson);
+      background: var(--cr-crimson-soft);
+    }
+
+    #rus-trainer-tilda-widget .cr-q-block.is-correct .cr-dd-trigger,
+    #rus-trainer-tilda-widget .cr-q-block.is-correct .cr-gap-input {
+      border-color: var(--cr-green);
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    #rus-trainer-tilda-widget .cr-q-block.is-wrong .cr-dd-trigger,
+    #rus-trainer-tilda-widget .cr-q-block.is-wrong .cr-gap-input {
+      border-color: var(--cr-crimson);
+      background: #fde8ea;
+      color: var(--cr-crimson);
+    }
+
+    #rus-trainer-tilda-widget .cr-radio-label {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.35rem 0.5rem;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-radio-label:hover {
+      background: #ffffff;
+    }
+
+    #rus-trainer-tilda-widget .cr-tf-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      background: var(--cr-bg);
+      border: 1.5px solid var(--cr-border);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-tf-row.is-correct {
+      border-color: var(--cr-green);
+      background: var(--cr-green-soft);
+    }
+
+    #rus-trainer-tilda-widget .cr-tf-row.is-wrong {
+      border-color: var(--cr-crimson);
+      background: var(--cr-crimson-soft);
+    }
+
+    #rus-trainer-tilda-widget .cr-tf-btn {
+      padding: 0.32rem 0.75rem;
+      border-radius: 7px;
+      border: 1.5px solid var(--cr-border);
+      background: #ffffff;
+      color: var(--cr-text);
+      font-size: 0.8rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #rus-trainer-tilda-widget .cr-tf-btn.is-selected {
+      background: var(--cr-indigo);
+      border-color: var(--cr-indigo);
+      color: #ffffff;
+    }
+
+    #rus-trainer-tilda-widget .cr-order-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      background: var(--cr-bg);
+      border: 1.5px solid var(--cr-border);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-order-row.is-correct {
+      border-color: var(--cr-green);
+      background: var(--cr-green-soft);
+    }
+
+    #rus-trainer-tilda-widget .cr-order-row.is-wrong {
+      border-color: var(--cr-crimson);
+      background: var(--cr-crimson-soft);
+    }
+
+    #rus-trainer-tilda-widget .cr-order-num {
+      flex: 0 0 1.65rem;
+      height: 1.65rem;
+      border-radius: 7px;
+      background: #ffffff;
+      border: 1px solid var(--cr-border);
+      color: var(--cr-indigo);
+      font-weight: bold;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #rus-trainer-tilda-widget .cr-fb {
+      margin: 0.35rem 0 0 0;
+      font-size: 0.78rem;
+      font-weight: bold;
+    }
+
+    #rus-trainer-tilda-widget .cr-fb.ok { color: var(--cr-green); }
+    #rus-trainer-tilda-widget .cr-fb.err { color: var(--cr-crimson); }
+
+    #rus-trainer-tilda-widget .cr-card-footer {
+      border-top: 1.5px solid var(--cr-indigo-soft);
+      padding-top: 0.75rem;
+      margin-top: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* =====================================================================
+       ВКЛАДКА 3: СЛОВАРЬ
+       ===================================================================== */
+    #rus-trainer-tilda-widget .cr-vocab-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--cr-card);
+      border: 1px solid var(--cr-border);
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(24, 24, 27, 0.05);
+    }
+
+    #rus-trainer-tilda-widget table.cr-vocab-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    #rus-trainer-tilda-widget table.cr-vocab-table th {
+      background: var(--cr-indigo-soft);
+      color: var(--cr-indigo);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.7rem 0.75rem;
+      border-bottom: 1.5px solid var(--cr-border);
+    }
+
+    #rus-trainer-tilda-widget table.cr-vocab-table td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid #f0eef7;
+      font-size: 0.84rem;
+      vertical-align: middle;
+    }
+
+    #rus-trainer-tilda-widget .cr-vocab-input {
+      width: 100%;
+      padding: 0.42rem 0.6rem;
+      border: 1.5px solid var(--cr-border);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: var(--cr-text);
+      background: var(--cr-bg);
+    }
+
+    #rus-trainer-tilda-widget .cr-vocab-input:focus {
+      outline: none;
+      border-color: var(--cr-indigo);
+      background: #ffffff;
+    }
+
+    #rus-trainer-tilda-widget .cr-vocab-trans-input {
+      border-color: var(--cr-gold);
+      background: var(--cr-gold-soft);
+    }
+
+    #rus-trainer-tilda-widget .cr-context-bold {
+      font-weight: bold;
+      color: var(--cr-text);
+      background: #fdf0c4;
+      padding: 0 3px;
+      border-radius: 4px;
+    }
+
+    #rus-trainer-tilda-widget .cr-confirm-box {
+      margin-top: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      background: var(--cr-crimson-soft);
+      border: 1.5px solid var(--cr-crimson);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      color: var(--cr-crimson);
+      font-weight: bold;
+    }
+
+    #rus-trainer-tilda-widget .cr-empty-state {
+      background: var(--cr-card);
+      border: 2px dashed var(--cr-border);
+      border-radius: 14px;
+      padding: 2rem 1.2rem;
+      text-align: center;
+    }
+
+    /* =====================================================================
+       TOAST УВЕДОМЛЕНИЕ
+       ===================================================================== */
+    #rus-trainer-tilda-widget .cr-toast {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      background: var(--cr-indigo);
+      color: #ffffff;
+      padding: 0.65rem 0.9rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(24, 24, 27, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      max-width: 92vw;
+      font-size: 0.8rem;
+    }
+
+    #rus-trainer-tilda-widget .cr-toast-btn {
+      background: var(--cr-gold);
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.74rem;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       АДАПТАЦИЯ ДЛЯ СМАРТФОНОВ (< 760px)
+       ===================================================================== */
+    @media (max-width: 760px) {
+      #rus-trainer-tilda-widget {
+        padding: 0.7rem 3.5% 1.8rem 3.5%;
+      }
+      #rus-trainer-tilda-widget .cr-welcome {
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem 0.9rem;
+      }
+      #rus-trainer-tilda-widget .cr-bubble-top {
+        justify-content: center;
+      }
+      #rus-trainer-tilda-widget .cr-tab-btn {
+        font-size: 0.76rem;
+        padding: 0.4rem 0.45rem;
+      }
+      #rus-trainer-tilda-widget .cr-story-body {
+        font-size: 0.92rem;
+        line-height: 1.7;
+      }
+      #rus-trainer-tilda-widget .cr-dropdown {
+        min-width: 7.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="rus-trainer-tilda-widget" class="cr-widget">
+
+  <!-- ПРИВЕТСТВЕННАЯ ШАПКА CASA RUSSA A ROMA -->
+  <div class="cr-welcome">
+    <span class="cr-welcome-pin" aria-hidden="true"></span>
+    <img class="cr-fairy-avatar" src="https://static.tildacdn.com/tild3262-3833-4637-b630-383836653332/__.png" alt="La tua insegnante">
+    <div class="cr-speech-bubble">
+      <div class="cr-bubble-top">
+        <span class="cr-brand-tag">CASA RUSSA A ROMA · LIVELLO B1</span>
+        <span class="cr-teacher-tag">LA TUA INSEGNANTE</span>
+      </div>
+      <h1 class="cr-welcome-title cr-ru-normal">Поездка в Суздаль — Интерактивный ридер и словарь</h1>
+      <p class="cr-speech-text cr-ru-normal">
+        Нажимайте на незнакомые слова в тексте, чтобы добавлять их в личный словарь в начальной форме, а затем выполните задания для проверки понимания.
+      </p>
+    </div>
+  </div>
+
+  <!-- НАВИГАЦИЯ ПО 3 ВКЛАДКАМ -->
+  <nav class="cr-nav-bar" role="tablist" aria-label="Разделы ридера">
+    <div class="cr-tabs">
+      <button type="button" class="cr-tab-btn is-active" data-tab="text" role="tab" aria-selected="true">
+        <i class="fa-solid fa-book-open"></i>
+        <span>Текст</span>
+      </button>
+      <button type="button" class="cr-tab-btn" data-tab="tasks" role="tab" aria-selected="false">
+        <i class="fa-solid fa-list-check"></i>
+        <span>Задания</span>
+      </button>
+      <button type="button" class="cr-tab-btn" data-tab="vocab" role="tab" aria-selected="false">
+        <i class="fa-solid fa-bookmark"></i>
+        <span>Словарь</span>
+        <span class="cr-vocab-badge" data-el="vocab-badge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== ВКЛАДКА 1: ТЕКСТ (STORYBOOK) ==================== -->
+  <section class="cr-panel" data-panel="text">
+    <div class="cr-text-toolbar">
+      <div class="cr-text-hint">
+        <p class="cr-ru-normal">
+          <strong>Нажмите на слово в тексте</strong> — оно переведётся в <strong>начальную форму</strong> и добавится в словарь.
+        </p>
+        <p class="cr-it-sub">
+          Clicca su una parola nel testo: verrà trasformata nella sua forma base e aggiunta al dizionario.
+        </p>
+      </div>
+      <div class="cr-toolbar-controls">
+        <button type="button" class="cr-btn-ghost" data-action="toggle-sound" title="Звук перелистывания страниц">
+          <i class="fa-solid fa-volume-high" data-el="sound-icon"></i>
+          <span data-el="sound-label">Звук вкл.</span>
+        </button>
+        <button type="button" class="cr-font-btn" data-action="font-dec" aria-label="Уменьшить шрифт">A-</button>
+        <button type="button" class="cr-font-btn" data-action="font-inc" aria-label="Увеличить шрифт">A+</button>
+      </div>
+    </div>
+
+    <article class="cr-card" data-el="storybook-card">
+      <div class="cr-storybook-header">
+        <h2 class="cr-story-title cr-ru-normal" data-el="story-title">Поездка в Суздаль</h2>
+        <div class="cr-story-meta">
+          <span>Стр. <strong data-el="page-indicator">1 / 1</strong></span>
+          <span>|</span>
+          <span>Слова в словаре: <strong data-el="text-selected-count">0</strong></span>
+        </div>
+      </div>
+
+      <div class="cr-story-body cr-ru-normal" data-el="story-body"></div>
+
+      <div class="cr-storybook-footer">
+        <button type="button" class="cr-btn-secondary" data-action="prev-page" disabled>
+          <i class="fa-solid fa-chevron-left"></i>
+          <span>Назад</span>
+        </button>
+        <div class="cr-page-dots" data-el="page-dots"></div>
+        <button type="button" class="cr-btn-primary" data-action="next-page">
+          <span>Вперёд</span>
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== ВКЛАДКА 2: ЗАДАНИЯ ==================== -->
+  <section class="cr-panel cr-hidden" data-panel="tasks">
+    <div class="cr-tasks-header">
+      <div>
+        <h2 style="margin:0; font-size:1.25rem; color:#26008C;" class="cr-ru-normal">Задания к тексту</h2>
+        <p style="margin:0.2rem 0 0 0; font-size:0.82rem; color:#52525b;" class="cr-ru-normal">Вы внимательно прочитали текст? Давайте проверим</p>
+      </div>
+      <div class="cr-toolbar-controls">
+        <span class="cr-stat-pill cr-hidden" data-el="total-score-box">Результат: <span data-el="total-score-val">0 / 20</span></span>
+        <button type="button" class="cr-btn-primary" data-action="check-all-tasks">Проверить всё</button>
+        <button type="button" class="cr-btn-export-pdf" data-action="export-tasks-pdf">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>Скачать результаты</span>
+        </button>
+        <button type="button" class="cr-btn-ghost" data-action="reset-all-tasks">Сбросить</button>
+      </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 1 -->
+    <div class="cr-card">
+      <div class="cr-card-header">
+        <div class="cr-card-title-wrap">
+          <span class="cr-badge">1</span>
+          <h3 class="cr-task-title cr-ru-normal">Выберите правильный вариант ответа</h3>
+        </div>
+        <span class="cr-stat-pill" data-el="score-t1">5 вопросов</span>
+      </div>
+      <div class="cr-ru-normal" data-el="task1-container"></div>
+      <div class="cr-card-footer">
+        <button type="button" class="cr-btn-primary" data-action="check-t1">Проверить задание 1</button>
+        <button type="button" class="cr-btn-ghost" data-action="reset-t1">Очистить</button>
+      </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 2 -->
+    <div class="cr-card">
+      <div class="cr-card-header">
+        <div class="cr-card-title-wrap">
+          <span class="cr-badge">2</span>
+          <h3 class="cr-task-title cr-ru-normal">Верно или неверно?</h3>
+        </div>
+        <span class="cr-stat-pill" data-el="score-t2">5 утверждений</span>
+      </div>
+      <div class="cr-ru-normal" data-el="task2-container"></div>
+      <div class="cr-card-footer">
+        <button type="button" class="cr-btn-primary" data-action="check-t2">Проверить задание 2</button>
+        <button type="button" class="cr-btn-ghost" data-action="reset-t2">Очистить</button>
+      </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 3 -->
+    <div class="cr-card">
+      <div class="cr-card-header">
+        <div class="cr-card-title-wrap">
+          <span class="cr-badge">3</span>
+          <h3 class="cr-task-title cr-ru-normal">Восстановите правильный порядок событий</h3>
+        </div>
+        <span class="cr-stat-pill" data-el="score-t3">5 событий</span>
+      </div>
+      <p style="margin:0 0 0.7rem 0; font-size:0.8rem; color:#52525b;" class="cr-ru-normal">Используйте кнопки со стрелками вверх и вниз, чтобы расположить события по порядку (от 1 до 5).</p>
+      <div class="cr-ru-normal" data-el="task3-container"></div>
+      <div class="cr-card-footer">
+        <button type="button" class="cr-btn-primary" data-action="check-t3">Проверить задание 3</button>
+        <button type="button" class="cr-btn-ghost" data-action="reset-t3">Перемешать заново</button>
+      </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 4 -->
+    <div class="cr-card">
+      <div class="cr-card-header">
+        <div class="cr-card-title-wrap">
+          <span class="cr-badge">4</span>
+          <h3 class="cr-task-title cr-ru-normal">Восстановите фразы</h3>
+        </div>
+        <div class="cr-toolbar-controls">
+          <div class="cr-mode-group" role="group" aria-label="Режим задания 4">
+            <button type="button" class="cr-mode-btn is-active" data-action="t4-mode" data-mode="select">Выбрать из списка</button>
+            <button type="button" class="cr-mode-btn" data-action="t4-mode" data-mode="input">Написать</button>
+          </div>
+          <span class="cr-stat-pill" data-el="score-t4">5 предложений</span>
+        </div>
+      </div>
+      <div class="cr-ru-normal" data-el="task4-container"></div>
+      <div class="cr-card-footer">
+        <button type="button" class="cr-btn-primary" data-action="check-t4">Проверить задание 4</button>
+        <button type="button" class="cr-btn-ghost" data-action="reset-t4">Очистить</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ВКЛАДКА 3: СЛОВАРЬ ==================== -->
+  <section class="cr-panel cr-hidden" data-panel="vocab">
+    <div class="cr-card">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; border-bottom:1.5px solid #f3f0ff; padding-bottom:0.85rem;">
+        <div style="flex:1 1 320px; min-width:0;">
+          <h2 style="margin:0; font-size:1.25rem; color:#26008C;" class="cr-ru-normal">Мой словарь</h2>
+          <p style="margin:0.25rem 0 0 0; font-size:0.82rem; color:#18181b;" class="cr-ru-normal">
+            Слова из текста автоматически приводятся к <strong>начальной форме</strong>. Найдите их перевод в словаре и впишите в колонку «Перевод / Значение».
+          </p>
+          <p style="margin:0.2rem 0 0 0; font-size:0.72rem; color:#52525b; font-style:italic;">
+            Le parole del testo vengono automaticamente convertite nella <strong>forma base</strong>. Trova la loro traduzione nel dizionario e inseriscila nella colonna «Перевод / Значение».
+          </p>
+        </div>
+        <div class="cr-toolbar-controls">
+          <button type="button" class="cr-btn-secondary" data-action="add-word">
+            <i class="fa-solid fa-plus"></i>
+            <span>Добавить слово</span>
+          </button>
+          <button type="button" class="cr-btn-danger" data-action="ask-clear-vocab">
+            <i class="fa-solid fa-trash-can"></i>
+            <span>Очистить</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="cr-confirm-box cr-hidden" data-el="clear-confirm-box">
+        <span>Вы уверены, что хотите удалить все слова из словаря?</span>
+        <div class="cr-toolbar-controls">
+          <button type="button" class="cr-btn-export-pdf" data-action="confirm-clear-vocab">Да, очистить</button>
+          <button type="button" class="cr-btn-ghost" data-action="cancel-clear-vocab">Отмена</button>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem; padding-top:0.85rem;">
+        <span style="font-size:0.76rem; font-weight:bold; text-transform:uppercase; color:#52525b;">
+          <i class="fa-solid fa-file-arrow-down" style="color:#26008C;"></i> Вы можете скачать свой словарь:
+        </span>
+        <div class="cr-toolbar-controls">
+          <button type="button" class="cr-btn-export-pdf" data-action="export-vocab-pdf">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>Скачать PDF</span>
+          </button>
+          <button type="button" class="cr-btn-export-docx" data-action="export-vocab-docx">
+            <i class="fa-solid fa-file-word"></i>
+            <span>Скачать DOCX</span>
+          </button>
+          <button type="button" class="cr-btn-export-xlsx" data-action="export-vocab-xlsx">
+            <i class="fa-solid fa-file-excel"></i>
+            <span>Скачать XLSX</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cr-empty-state" data-el="vocab-empty">
+      <div style="font-size:2rem; color:#C59B27; margin-bottom:0.5rem;">
+        <i class="fa-solid fa-book-bookmark"></i>
+      </div>
+      <h3 style="margin:0 0 0.4rem 0; color:#26008C;" class="cr-ru-normal">Ваш словарь пока пуст</h3>
+      <p style="margin:0 auto; max-width:440px; font-size:0.84rem; color:#18181b;" class="cr-ru-normal">
+        Откройте вкладку «Текст» и нажмите на любое незнакомое слово — оно сразу появится здесь вместе с предложением-контекстом.
+      </p>
+      <p style="margin:0.3rem auto 1rem auto; max-width:440px; font-size:0.72rem; color:#52525b; font-style:italic;">
+        Il tuo dizionario è ancora vuoto. Apri la scheda «Текст» e clicca su qualsiasi parola sconosciuta: apparirà subito qui insieme alla frase di contesto.
+      </p>
+      <button type="button" class="cr-btn-primary" data-action="go-to-text">
+        <i class="fa-solid fa-book-open"></i>
+        <span>Перейти к тексту</span>
+      </button>
+    </div>
+
+    <div class="cr-vocab-table-wrap cr-hidden" data-el="vocab-table-wrap">
+      <table class="cr-vocab-table cr-ru-normal">
+        <thead>
+          <tr>
+            <th style="width:46px; text-align:center;">№</th>
+            <th style="min-width:190px;">Начальная форма</th>
+            <th style="min-width:240px;">Контекст из текста</th>
+            <th style="min-width:200px;">Перевод / Значение</th>
+            <th style="width:60px; text-align:center;">Удалить</th>
+          </tr>
+        </thead>
+        <tbody data-el="vocab-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TOAST -->
+  <div class="cr-toast cr-hidden" data-el="toast">
+    <span data-el="toast-msg">Слово добавлено в словарь!</span>
+    <button type="button" class="cr-toast-btn" data-el="toast-btn" data-action="go-to-vocab">В словарь →</button>
+  </div>
+
+</div>
+
+<script>
+(function() {
+  var STORY_TITLE = "Поездка в Суздаль";
+
+  var STORY_PARAGRAPHS = [
+    "В прошлую пятницу мы с друзьями решили уехать из шумной Москвы на выходные. Мы давно хотели поехать в Суздаль, но раньше у нас не было свободного времени. Суздаль — это старинный русский город, куда каждый год приезжают тысячи туристов со всего мира.",
+    "Рано утром в субботу мы вышли из дома и пошли на вокзал. Погода была прекрасная: светило солнце, но дул лёгкий прохладный ветер. Когда мы пришли на Курский вокзал, наш поезд уже стоял на платформе. Мы быстро вошли в вагон, нашли свои места и сели у окна. Ровно в восемь часов поезд тронулся, и мы поехали во Владимир.",
+    "В дороге мы много разговаривали, пили горячий чай и смотрели в окно. Поезд быстро проезжал мимо маленьких деревень, зелёных лесов и широких полей. Через два часа мы приехали во Владимир. Там нам нужно было пересесть на автобус, который ходит в Суздаль каждые полчаса. Мы вышли из здания вокзала, перешли через площадь и сразу увидели нужную остановку.",
+    "Автобус ехал недолго — всего сорок минут. Когда мы приехали в Суздаль, мы сразу почувствовали, как здесь тихо и спокойно. В этом городе нет высоких современных зданий и большого потока машин. Люди здесь никуда не спешат и много ходят пешком.",
+    "Сначала мы зашли в небольшое уютное кафе недалеко от автовокзала, чтобы позавтракать. После завтрака мы пошли гулять по центру города. Мы долго ходили по старым улочкам, фотографировали красивые белые церкви и деревянные дома. Потом мы перешли через реку Каменку по узкому деревянному мосту и вышли к Музею деревянного зодчества.",
+    "Днём мы зашли на местный рынок. Там мы купили вкусный суздальский мёд, горячие пирожки и сувениры для родителей. По дороге обратно в центр мы решили зайти в Спасо-Евфимиев монастырь. Мы прошли через главные ворота и услышали красивый колокольный звон. Нам очень повезло, потому что в это время там как раз начинался небольшой концерт.",
+    "Вечером, когда начало темнеть, мы зашли в ресторан русской кухни. Мы заказали традиционный борщ, пельмени и горячий сбитень. После ужина мы ещё немного погуляли по тихим вечерним улицам и пошли в нашу маленькую гостиницу. Мы очень устали, потому что целый день ходили по городу, но были абсолютно счастливы.",
+    "В воскресенье утром мы снова пошли на прогулку. Мы ещё раз прошли по любимым местам, зашли в сувенирную лавку и купили магниты на память. В три часа дня нам уже нужно было уезжать. Мы пришли на автовокзал, сели в автобус и поехали обратно во Владимир, а оттуда — на электричке в Москву.",
+    "Поздно вечером мы приехали домой. Эта короткая поездка всем очень понравилась. Теперь мы точно знаем, что обязательно приедем в Суздаль ещё раз, но уже летом, чтобы увидеть город в зелёных красках."
+  ];
+
+  var TEXT_LEMMA_MAP = {
+    "суздаль": "Суздаль (m.)", "москвы": "Москва", "москву": "Москва", "курский": "Курский", "владимир": "Владимир", "каменку": "Каменка", "спасо-евфимиев": "Спасо-Евфимиев",
+    "поездка": "поездка", "пятницу": "пятница", "друзьями": "друг", "выходные": "выходные", "времени": "время", "время": "время",
+    "город": "город", "городе": "город", "города": "город", "городу": "город", "год": "год", "тысячи": "тысяча", "туристов": "турист", "мира": "мир",
+    "утром": "утро", "субботу": "суббота", "дома": "дом", "вокзал": "вокзал", "вокзала": "вокзал", "погода": "погода", "солнце": "солнце", "ветер": "ветер",
+    "поезд": "поезд", "платформе": "платформа", "вагон": "вагон", "места": "место", "местам": "место", "окна": "окно", "окно": "окно",
+    "часов": "час", "часа": "час", "дороге": "дорога", "чай": "чай", "деревень": "деревня", "лесов": "лес", "полей": "поле", "автобус": "автобус",
+    "полчаса": "полчаса", "здания": "здание", "зданий": "здание", "площадь": "площадь (f.)", "остановку": "остановка", "минут": "минута",
+    "потока": "поток", "машин": "машина", "люди": "человек", "кафе": "кафе", "автовокзала": "автовокзал", "автовокзал": "автовокзал",
+    "завтрака": "завтрак", "центру": "центр", "центр": "центр", "улочкам": "улочка", "церкви": "церковь (f.)", "реку": "река",
+    "мосту": "мост", "музею": "музей", "зодчества": "зодчество", "днём": "день (m.)", "день": "день (m.)", "дня": "день (m.)",
+    "рынок": "рынок", "мёд": "мёд", "пирожки": "пирожок", "сувениры": "сувенир", "родителей": "родитель (m.)", "монастырь": "монастырь (m.)",
+    "ворота": "ворота", "звон": "звон", "концерт": "концерт", "вечером": "вечер", "ресторан": "ресторан", "кухни": "кухня",
+    "борщ": "борщ", "пельмени": "пельмень (m.)", "сбитень": "сбитень (m.)", "ужина": "ужин", "улицам": "улица", "гостиницу": "гостиница",
+    "воскресенье": "воскресенье", "прогулку": "прогулка", "лавку": "лавка", "магниты": "магнит", "память": "память (f.)",
+    "электричке": "электричка", "красках": "краска", "раз": "раз",
+    "прошлую": "прошлый", "шумной": "шумный", "свободного": "свободный", "старинный": "старинный", "русский": "русский", "русской": "русский",
+    "прекрасная": "прекрасный", "лёгкий": "лёгкий", "прохладный": "прохладный", "горячий": "горячий", "горячие": "горячий",
+    "маленьких": "маленький", "маленькую": "маленький", "зелёных": "зелёный", "широких": "широкий", "нужную": "нужный",
+    "высоких": "высокий", "современных": "современный", "большого": "большой", "небольшое": "небольшой", "небольшой": "небольшой",
+    "уютное": "уютный", "старым": "старый", "красивые": "красивый", "красивый": "красивый", "белые": "белый",
+    "деревянные": "деревянный", "узкому": "узкий", "деревянному": "деревянный", "деревянного": "деревянный", "местный": "местный",
+    "вкусный": "вкусный", "суздальский": "суздальский", "главные": "главный", "колокольный": "колокольный", "традиционный": "традиционный",
+    "тихим": "тихий", "вечерним": "вечерний", "целый": "целый", "счастливы": "счастливый", "любимым": "любимый", "сувенирную": "сувенирный", "короткая": "короткий",
+    "уехать": "уехать", "поехать": "поехать", "поехали": "поехать", "приезжают": "приезжать", "вышли": "выйти", "пошли": "пойти",
+    "пришли": "прийти", "вошли": "войти", "приехали": "приехать", "приедем": "приехать", "ездит": "ездить", "перешли": "перейти",
+    "ехал": "ехать", "ходят": "ходить", "ходили": "ходить", "ходит": "ходить", "зашли": "зайти", "зайти": "зайти", "прошли": "пройти", "уезжать": "уезжать",
+    "решили": "решать / решить", "хотели": "хотеть / захотеть", "было": "быть", "была": "быть", "были": "быть",
+    "светило": "светить / посветить", "дул": "дуть / подуть", "стоял": "стоять / постоять", "нашли": "находить / найти", "сели": "садиться / сесть",
+    "тронулся": "трогаться / тронуться", "разговаривали": "разговаривать", "пили": "пить / выпить", "смотрели": "смотреть / посмотреть",
+    "проезжал": "проезжать / проехать", "пересесть": "пересаживаться / пересесть", "увидели": "видеть / увидеть", "увидеть": "видеть / увидеть",
+    "почувствовали": "чувствовать / почувствовать", "нет": "нет", "спешат": "спешить / поспешить", "позавтракать": "завтракать / позавтракать",
+    "гулять": "гулять / погулять", "фотографировали": "фотографировать / сфотографировать", "купили": "покупать / купить",
+    "услышали": "слышать / услышать", "повезло": "везти / повезти", "начинался": "начинаться / начаться", "начало": "начинать / начать",
+    "темнеть": "темнеть / потемнеть", "заказали": "заказывать / заказать", "погуляли": "гулять / погулять", "устали": "уставать / устать",
+    "понравилась": "нравиться / понравиться", "знаем": "знать / узнать",
+    "мы": "мы", "нас": "мы", "нам": "мы", "наш": "наш", "нашу": "наш", "свои": "свой", "это": "это", "этом": "этот", "эта": "этот",
+    "который": "который", "каждый": "каждый", "каждые": "каждый", "всего": "весь", "всем": "все", "восемь": "восемь", "два": "два", "сорок": "сорок", "три": "три",
+    "давно": "давно", "раньше": "раньше", "рано": "рано", "уже": "уже", "ровно": "ровно", "быстро": "быстро", "много": "много", "там": "там", "нужно": "нужно",
+    "сразу": "сразу", "недолго": "недолго", "как": "как", "здесь": "здесь", "тихо": "тихо", "спокойно": "спокойно", "никуда": "никуда", "пешком": "пешком",
+    "сначала": "сначала", "недалеко": "недалеко", "после": "после", "долго": "долго", "потом": "потом", "обратно": "обратно", "очень": "очень", "ещё": "ещё",
+    "немного": "немного", "абсолютно": "абсолютно", "снова": "снова", "оттуда": "оттуда", "поздно": "поздно", "домой": "домой", "теперь": "теперь",
+    "точно": "точно", "обязательно": "обязательно", "в": "в", "во": "в", "с": "с", "со": "с", "из": "из", "на": "на", "у": "у", "но": "но", "не": "не",
+    "куда": "куда", "и": "и", "когда": "когда", "по": "по", "мимо": "мимо", "через": "через", "к": "к", "для": "для", "потому": "потому", "что": "что",
+    "пока": "пока", "а": "а", "чтобы": "чтобы", "летом": "летом"
+  };
+
+  var MASCULINE_SOFT_SIGN_NOUNS = [
+    "суздаль", "день", "родитель", "монастырь", "пельмень", "сбитень",
+    "словарь", "календарь", "учитель", "житель", "писатель", "читатель",
+    "водитель", "строитель", "гость", "дождь", "путь", "конь", "огонь",
+    "камень", "корень", "ремень", "уровень", "рубль", "корабль", "спектакль",
+    "фестиваль", "автомобиль", "январь", "февраль", "апрель", "июнь", "июль",
+    "сентябрь", "октябрь", "ноябрь", "декабрь", "портфель", "кисель", "шампунь"
+  ];
+
+  var TASK1_DATA = [
+    { q: "1. Когда друзья уехали из Москвы и во сколько отправился поезд?", options: ["В пятницу вечером в восемь часов", "Рано утром в субботу в восемь часов", "В воскресенье утром в три часа дня"], correct: 1 },
+    { q: "2. На чём друзья добирались из Владимира в Суздаль?", options: ["На электричке", "На такси", "На автобусе, который ходит каждые полчаса"], correct: 2 },
+    { q: "3. Куда вышли друзья, перейдя через реку Каменку по узкому деревянному мосту?", options: ["К Музею деревянного зодчества", "К Курскому вокзалу", "К Спасо-Евфимиеву монастырю"], correct: 0 },
+    { q: "4. Что друзья услышали, когда прошли через главные ворота Спасо-Евфимиева монастыря?", options: ["Шум большого потока машин", "Красивый колокольный звон", "Громкую музыку на рынке"], correct: 1 },
+    { q: "5. Что друзья заказали вечером в ресторане русской кухни?", options: ["Горячий чай и пирожки с мёдом", "Борщ, пельмени и горячий сбитень", "Уху, блины и квас"], correct: 1 }
+  ];
+
+  var TASK2_DATA = [
+    { statement: "1. В Суздале много высоких современных зданий и очень много машин.", isTrue: false, explanation: "В тексте: «В этом городе нет высоких современных зданий и большого потока машин»." },
+    { statement: "2. Дорога на автобусе от Владимира до Суздаля заняла всего сорок минут.", isTrue: true, explanation: "Верно: «Автобус ехал недолго — всего сорок минут»." },
+    { statement: "3. На местном рынке друзья купили вкусный суздальский мёд, горячие пирожки и сувениры для родителей.", isTrue: true, explanation: "Верно, именно эти покупки описаны в шестом абзаце." },
+    { statement: "4. В воскресенье друзья уехали из Суздаля рано утром в восемь часов.", isTrue: false, explanation: "В воскресенье в три часа дня им нужно было уезжать." },
+    { statement: "5. Друзья решили обязательно приехать в Суздаль ещё раз летом.", isTrue: true, explanation: "Верно: «...обязательно приедем в Суздаль ещё раз, но уже летом, чтобы увидеть город в зелёных красках»." }
+  ];
+
+  var TASK3_CORRECT_ORDER = [
+    { id: 1, text: "Друзья сели в поезд на Курском вокзале и поехали во Владимир." },
+    { id: 2, text: "После завтрака в кафе они перешли через реку Каменку к Музею деревянного зодчества." },
+    { id: 3, text: "Днём они купили на рынке суздальский мёд и послушали колокольный звон в монастыре." },
+    { id: 4, text: "Вечером они поужинали в ресторане русской кухни и погуляли по тихим улицам." },
+    { id: 5, text: "В воскресенье в три часа дня друзья уехали на автобусе во Владимир, а затем на электричке в Москву." }
+  ];
+
+  var TASK4_DATA = [
+    { before: "1. Погода была прекрасная: светило солнце, но дул лёгкий", after: "ветер.", answer: "прохладный", options: ["прохладный", "горячий", "высокий"] },
+    { before: "2. Потом мы перешли через реку Каменку по узкому деревянному мосту и вышли к Музею деревянного", after: ".", answer: "зодчества", options: ["искусства", "зодчества", "города"] },
+    { before: "3. Мы прошли через главные ворота и услышали красивый", after: "звон.", answer: "колокольный", options: ["вечерний", "деревянный", "колокольный"] },
+    { before: "4. Мы заказали традиционный борщ, пельмени и горячий", after: ".", answer: "сбитень", options: ["мёд", "сбитень", "чай"] },
+    { before: "5. Теперь мы точно знаем, что обязательно приедем в Суздаль ещё раз, но уже летом, чтобы увидеть город в зелёных", after: ".", answer: "красках", options: ["лесах", "улицах", "красках"] }
+  ];
+
+  function escapeHtml(str) {
+    if (!str) return "";
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function cleanWordToken(token) {
+    return token.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+  }
+
+  function appendGenderIfSoftSignNoun(lemma) {
+    if (!lemma || /\([mf]\.\)/.test(lemma)) return lemma;
+    var lower = lemma.toLowerCase();
+    if (!lower.endsWith("ь")) return lemma;
+    var femExceptions = ["память", "гость", "кость", "трость", "вость", "новость", "радость", "крепость", "область", "часть", "власть", "страсть", "честь", "месть", "весть", "шерсть", "горсть"];
+    if (/(?:ать|ять|ить|еть|уть|ыть|оть|чь|сть|зть)$/.test(lower) && femExceptions.indexOf(lower) === -1) return lemma;
+    if (["восемь", "пять", "шесть", "семь", "девять", "десять", "двадцать", "тридцать", "очень", "теперь", "вновь"].indexOf(lower) !== -1) return lemma;
+    var gender = MASCULINE_SOFT_SIGN_NOUNS.indexOf(lower) !== -1 ? "m." : "f.";
+    return lemma + " (" + gender + ")";
+  }
+
+  function heuristicRussianLemma(rawWord) {
+    var clean = cleanWordToken(rawWord);
+    if (!clean) return "";
+    var lower = clean.toLowerCase();
+    if (TEXT_LEMMA_MAP[lower]) return TEXT_LEMMA_MAP[lower];
+    var isCap = /^[А-ЯЁ]/.test(clean);
+    var lemma = lower;
+    if (lemma.length > 4) {
+      if (/(?:аться|яться|иться|еться|уться|ыться|ать|ять|ить|еть|уть|ыть|ти|чь)$/.test(lemma)) {
+        // инфинитив
+      } else if (/(?:ого|его|ому|ему|ыми|ими)$/.test(lemma)) {
+        lemma = lemma.slice(0, -3) + "ый";
+      } else if (/(?:ая|яя|ое|ее|ые|ие|ую|юю|ой|ей|ым|им|ом|ем|ых|их)$/.test(lemma)) {
+        lemma = lemma.slice(0, -2) + "ый";
+      } else if (/(?:ами|ями|ах|ях|ов|ев)$/.test(lemma)) {
+        lemma = lemma.slice(0, -2);
+      } else if (/(?:у|ю|е|и|ы|а|я|ом|ем)$/.test(lemma)) {
+        lemma = lemma.slice(0, -1);
+      }
+    }
+    if (isCap && lemma.length > 0) lemma = lemma.charAt(0).toUpperCase() + lemma.slice(1);
+    return appendGenderIfSoftSignNoun(lemma);
+  }
+
+  function getInitialForm(word) {
+    var clean = cleanWordToken(word);
+    if (!clean) return "";
+    var lower = clean.toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(TEXT_LEMMA_MAP, lower)) return TEXT_LEMMA_MAP[lower];
+    return heuristicRussianLemma(clean);
+  }
+
+  function extractSentenceContext(fullText, charIndex) {
+    var re = /[.!?]+(?:\s|$)/g;
+    var start = 0;
+    var end = fullText.length;
+    var m;
+    while ((m = re.exec(fullText)) !== null) {
+      var endPos = m.index + m[0].length;
+      if (endPos <= charIndex) start = endPos;
+      else { end = m.index + m[0].trim().length; break; }
+    }
+    return fullText.slice(start, end).trim();
+  }
+
+  function splitContextSegments(context, targetForms, fallbackWord) {
+    if (!context) return [{ text: "—", bold: false }];
+    var targets = {};
+    (targetForms || []).forEach(function(w) { if (w) targets[w.trim().toLowerCase()] = true; });
+    if (fallbackWord) {
+      fallbackWord.replace(/\s*\([mf]\.\)\s*$/i, "").split("/").forEach(function(p) {
+        if (p.trim()) targets[p.trim().toLowerCase()] = true;
+      });
+    }
+    var fallbackLemma = fallbackWord ? fallbackWord.trim().toLowerCase() : "";
+    return context.split(/([\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*)/u).filter(Boolean).map(function(tok) {
+      var lo = tok.toLowerCase();
+      return { text: tok, bold: Boolean(targets[lo] || (fallbackLemma && getInitialForm(tok).toLowerCase() === fallbackLemma)) };
+    });
+  }
+
+  function shuffleArray(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function triggerDownload(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function() { document.body.removeChild(a); URL.revokeObjectURL(url); }, 0);
+  }
+
+  function initWidget(root) {
+    if (!root || root.dataset.crReady === "1") return;
+    root.dataset.crReady = "1";
+
+    var STORAGE_VOCAB = "suzdal_rki_vocab_v2";
+    var STORAGE_FONT = "cr_b1_suzdal_reader_font";
+
+    var vocabList = [];
+    var currentFontSize = 20;
+    var soundEnabled = true;
+    var audioCtx = null;
+    var toastTimer = null;
+
+    var currentPageIndex = 0;
+    var task2Answers = {};
+    var task3CurrentItems = [];
+    var task4Mode = "select";
+    var task4UserValues = ["", "", "", "", ""];
+    var task4ShuffledOptions = [];
+
+    var PAGES = [
+      [0, 1],
+      [2, 3],
+      [4, 5],
+      [6, 7, 8]
+    ];
+
+    function qs(sel) { return root.querySelector(sel); }
+    function qsa(sel) { return root.querySelectorAll(sel); }
+
+    try {
+      var sv = localStorage.getItem(STORAGE_VOCAB);
+      if (sv) vocabList = JSON.parse(sv) || [];
+    } catch (e) {}
+    try {
+      var sf = parseInt(localStorage.getItem(STORAGE_FONT), 10);
+      if (sf >= 14 && sf <= 36) {
+        currentFontSize = sf;
+        document.documentElement.style.fontSize = currentFontSize + "px";
+      }
+    } catch (e) {}
+
+    function saveVocab() {
+      try { localStorage.setItem(STORAGE_VOCAB, JSON.stringify(vocabList)); } catch (e) {}
+      updateVocabUI();
+    }
+
+    function closeAllDropdowns() {
+      qsa(".cr-dd-menu").forEach(function(m) { m.style.display = "none"; });
+    }
+
+    function showToast(message, showVocabBtn) {
+      var toast = qs('[data-el="toast"]');
+      var msgEl = qs('[data-el="toast-msg"]');
+      var btnEl = qs('[data-el="toast-btn"]');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      if (btnEl) btnEl.classList.toggle("cr-hidden", !showVocabBtn);
+      toast.classList.remove("cr-hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { toast.classList.add("cr-hidden"); }, 3200);
+    }
+
+    function playPageFlipSound() {
+      if (!soundEnabled) return;
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        var now = audioCtx.currentTime;
+        var buf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * 0.28), audioCtx.sampleRate);
+        var data = buf.getChannelData(0);
+        for (var i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.08;
+        var src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        var filter = audioCtx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(1100, now);
+        var gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.01, now);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        src.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+        src.start(now); src.stop(now + 0.28);
+      } catch (e) {}
+    }
+
+    function setFontSize(val) {
+      currentFontSize = Math.min(36, Math.max(14, val));
+      document.documentElement.style.fontSize = currentFontSize + "px";
+      try { localStorage.setItem(STORAGE_FONT, String(currentFontSize)); } catch (e) {}
+    }
+
+    function switchTab(tabName) {
+      closeAllDropdowns();
+      qsa(".cr-tab-btn").forEach(function(btn) {
+        var active = btn.getAttribute("data-tab") === tabName;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      qsa(".cr-panel").forEach(function(panel) {
+        panel.classList.toggle("cr-hidden", panel.getAttribute("data-panel") !== tabName);
+      });
+      if (tabName === "vocab") {
+        var toast = qs('[data-el="toast"]');
+        if (toast) toast.classList.add("cr-hidden");
+      }
+    }
+
+    // =========================================================================
+    // КАСТОМНЫЙ DROPDOWN (БЕЗ <select>)
+    // =========================================================================
+    function createCustomDropdown(options, currentValue, onSelect) {
+      var wrap = document.createElement("div");
+      wrap.className = "cr-dropdown";
+
+      var trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "cr-dd-trigger cr-ru-normal";
+      trigger.textContent = currentValue || "";
+
+      var menu = document.createElement("div");
+      menu.className = "cr-dd-menu cr-ru-normal";
+
+      options.forEach(function(optVal) {
+        var optBtn = document.createElement("button");
+        optBtn.type = "button";
+        optBtn.className = "cr-dd-option cr-ru-normal";
+        optBtn.textContent = optVal;
+        optBtn.addEventListener("click", function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          trigger.textContent = optVal;
+          closeAllDropdowns();
+          onSelect(optVal);
+        });
+        menu.appendChild(optBtn);
+      });
+
+      trigger.addEventListener("click", function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var isOpen = menu.style.display === "block";
+        closeAllDropdowns();
+        if (!isOpen) menu.style.display = "block";
+      });
+
+      wrap.appendChild(trigger);
+      wrap.appendChild(menu);
+      return wrap;
+    }
+
+    // =========================================================================
+    // ВКЛАДКА 1: ТЕКСТ (STORYBOOK БЕЗ ПРОПУСКОВ)
+    // =========================================================================
+    function appendInteractiveWords(container, text, fullOriginalText) {
+      var pos = 0;
+      text.split(/(\s+)/).forEach(function(part) {
+        if (!part) return;
+        var curPos = pos;
+        pos += part.length;
+        if (/^\s+$/.test(part)) { container.appendChild(document.createTextNode(part)); return; }
+        var m = part.match(/^([^\p{L}\p{N}]*)([\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*)([^\p{L}\p{N}]*)$/u);
+        if (!m) { container.appendChild(document.createTextNode(part)); return; }
+        if (m[1]) container.appendChild(document.createTextNode(m[1]));
+        var span = document.createElement("span");
+        span.className = "cr-interactive-word";
+        span.textContent = m[2];
+        span.setAttribute("data-word-lower", m[2].toLowerCase());
+        span.setAttribute("data-lemma-lower", getInitialForm(m[2]).toLowerCase());
+        var ctx = fullOriginalText === STORY_TITLE ? STORY_TITLE : extractSentenceContext(fullOriginalText, curPos);
+        span.addEventListener("click", function(e) {
+          e.stopPropagation();
+          toggleWordInVocab(m[2], ctx);
+        });
+        container.appendChild(span);
+        if (m[3]) container.appendChild(document.createTextNode(m[3]));
+      });
+    }
+
+    function renderStoryTitle() {
+      var titleEl = qs('[data-el="story-title"]');
+      if (!titleEl) return;
+      titleEl.innerHTML = "";
+      appendInteractiveWords(titleEl, STORY_TITLE, STORY_TITLE);
+    }
+
+    function renderStoryPage(direction) {
+      var body = qs('[data-el="story-body"]');
+      if (!body) return;
+      body.innerHTML = "";
+
+      var pIndices = PAGES[currentPageIndex] || [0];
+      pIndices.forEach(function(pIdx) {
+        var p = document.createElement("p");
+        var text = STORY_PARAGRAPHS[pIdx];
+        appendInteractiveWords(p, text, text);
+        body.appendChild(p);
+      });
+
+      body.classList.remove("cr-anim-next", "cr-anim-prev");
+      if (direction === "next") { void body.offsetWidth; body.classList.add("cr-anim-next"); }
+      else if (direction === "prev") { void body.offsetWidth; body.classList.add("cr-anim-prev"); }
+
+      var ind = qs('[data-el="page-indicator"]');
+      if (ind) ind.textContent = (currentPageIndex + 1) + " / " + PAGES.length;
+      var btnPrev = qs('[data-action="prev-page"]');
+      var btnNext = qs('[data-action="next-page"]');
+      if (btnPrev) btnPrev.disabled = currentPageIndex === 0;
+      if (btnNext) btnNext.disabled = currentPageIndex >= PAGES.length - 1;
+
+      var dots = qs('[data-el="page-dots"]');
+      if (dots) {
+        dots.innerHTML = "";
+        PAGES.forEach(function(_, i) {
+          var d = document.createElement("button");
+          d.type = "button";
+          d.className = "cr-dot" + (i === currentPageIndex ? " is-active" : "");
+          d.setAttribute("aria-label", "Страница " + (i + 1));
+          d.addEventListener("click", function() {
+            if (i === currentPageIndex) return;
+            var dir = i > currentPageIndex ? "next" : "prev";
+            currentPageIndex = i;
+            playPageFlipSound();
+            renderStoryPage(dir);
+          });
+          dots.appendChild(d);
+        });
+      }
+      highlightWordsInText();
+    }
+
+    function highlightWordsInText() {
+      var savedSet = {};
+      vocabList.forEach(function(item) { savedSet[(item.word || "").trim().toLowerCase()] = true; });
+      qsa(".cr-interactive-word").forEach(function(el) {
+        var isSaved = savedSet[el.getAttribute("data-lemma-lower")] || savedSet[el.getAttribute("data-word-lower")];
+        el.classList.toggle("in-vocab", Boolean(isSaved));
+      });
+    }
+
+    // =========================================================================
+    // ВКЛАДКА 3: СЛОВАРЬ
+    // =========================================================================
+    function toggleWordInVocab(word, context) {
+      var clean = cleanWordToken(word);
+      if (!clean) return;
+      var lemma = getInitialForm(clean);
+      var existing = vocabList.find(function(it) { return (it.word || "").trim().toLowerCase() === lemma.toLowerCase(); });
+      if (existing) {
+        existing.originalForms = existing.originalForms || [];
+        if (existing.originalForms.map(function(x) { return x.toLowerCase(); }).indexOf(clean.toLowerCase()) === -1) {
+          existing.originalForms.push(clean);
+          saveVocab();
+        }
+        showToast("Слово «" + lemma + "» уже есть в словаре", true);
+      } else {
+        vocabList.push({ id: Date.now() + Math.random(), word: lemma, originalForms: [clean], context: context || "", translation: "" });
+        saveVocab();
+        if (lemma.toLowerCase() !== clean.toLowerCase()) showToast("«" + clean + "» → «" + lemma + "» добавлено в словарь!", true);
+        else showToast("Слово «" + lemma + "» добавлено в словарь!", true);
+      }
+    }
+
+    function updateVocabUI() {
+      var count = vocabList.length;
+      var b1 = qs('[data-el="vocab-badge"]');
+      var b2 = qs('[data-el="text-selected-count"]');
+      if (b1) b1.textContent = String(count);
+      if (b2) b2.textContent = String(count);
+
+      var empty = qs('[data-el="vocab-empty"]');
+      var wrap = qs('[data-el="vocab-table-wrap"]');
+      var tbody = qs('[data-el="vocab-tbody"]');
+      if (!empty || !wrap || !tbody) return;
+
+      if (count === 0) {
+        empty.classList.remove("cr-hidden");
+        wrap.classList.add("cr-hidden");
+        tbody.innerHTML = "";
+      } else {
+        empty.classList.add("cr-hidden");
+        wrap.classList.remove("cr-hidden");
+        tbody.innerHTML = "";
+        vocabList.forEach(function(item, idx) {
+          var tr = document.createElement("tr");
+          var forms = item.originalForms || [];
+          var ctxHtml = splitContextSegments(item.context, forms, item.word).map(function(s) {
+            return s.bold ? '<strong class="cr-context-bold">' + escapeHtml(s.text) + '</strong>' : escapeHtml(s.text);
+          }).join("");
+
+          tr.innerHTML =
+            '<td style="text-align:center; color:#52525b; font-weight:bold;">' + (idx + 1) + '</td>' +
+            '<td><input type="text" class="cr-vocab-input" data-field="word" value="' + escapeHtml(item.word) + '" placeholder="Начальная форма..."></td>' +
+            '<td>' + ctxHtml + '</td>' +
+            '<td><input type="text" class="cr-vocab-input cr-vocab-trans-input" data-field="translation" value="' + escapeHtml(item.translation) + '" placeholder="Впишите перевод..."></td>' +
+            '<td style="text-align:center;"><button type="button" class="cr-btn-ghost" data-remove-id="' + item.id + '" title="Удалить"><i class="fa-solid fa-xmark"></i></button></td>';
+
+          tr.querySelectorAll("input").forEach(function(inp) {
+            inp.addEventListener("input", function() {
+              item[inp.getAttribute("data-field")] = inp.value;
+              try { localStorage.setItem(STORAGE_VOCAB, JSON.stringify(vocabList)); } catch (e) {}
+              if (inp.getAttribute("data-field") === "word") highlightWordsInText();
+            });
+          });
+          tr.querySelector("[data-remove-id]").addEventListener("click", function() {
+            vocabList = vocabList.filter(function(x) { return x.id !== item.id; });
+            saveVocab();
+          });
+          tbody.appendChild(tr);
+        });
+      }
+      highlightWordsInText();
+    }
+
+    // =========================================================================
+    // ВКЛАДКА 2: ЗАДАНИЯ (1–4)
+    // =========================================================================
+    function renderTask1() {
+      var c = qs('[data-el="task1-container"]');
+      if (!c) return;
+      c.innerHTML = "";
+      TASK1_DATA.forEach(function(item, qIdx) {
+        var b = document.createElement("div");
+        b.className = "cr-q-block";
+        b.setAttribute("data-t1-q", String(qIdx));
+        var optsHtml = item.options.map(function(opt, oIdx) {
+          return '<label class="cr-radio-label"><input type="radio" name="cr_t1_' + qIdx + '" value="' + oIdx + '"><span>' + opt + '</span></label>';
+        }).join("");
+        b.innerHTML = '<p style="margin:0 0 0.45rem 0; font-weight:bold;">' + item.q + '</p>' + optsHtml + '<p class="cr-fb cr-hidden" data-t1-fb="' + qIdx + '"></p>';
+        c.appendChild(b);
+      });
+    }
+
+    function checkTask1() {
+      var score = 0;
+      TASK1_DATA.forEach(function(item, qIdx) {
+        var b = qs('[data-t1-q="' + qIdx + '"]');
+        var fb = qs('[data-t1-fb="' + qIdx + '"]');
+        var sel = qs('input[name="cr_t1_' + qIdx + '"]:checked');
+        b.classList.remove("is-correct", "is-wrong");
+        fb.classList.remove("cr-hidden", "ok", "err");
+        if (sel && Number(sel.value) === item.correct) {
+          score++; b.classList.add("is-correct"); fb.classList.add("ok"); fb.textContent = "✓ Верно!";
+        } else {
+          b.classList.add("is-wrong"); fb.classList.add("err"); fb.textContent = "Правильный ответ: «" + item.options[item.correct] + "»";
+        }
+      });
+      var badge = qs('[data-el="score-t1"]');
+      if (badge) badge.textContent = score + " / " + TASK1_DATA.length;
+      return score;
+    }
+
+    function renderTask2() {
+      task2Answers = {};
+      var c = qs('[data-el="task2-container"]');
+      if (!c) return;
+      c.innerHTML = "";
+      TASK2_DATA.forEach(function(item, idx) {
+        var row = document.createElement("div");
+        row.className = "cr-tf-row";
+        row.setAttribute("data-t2-row", String(idx));
+        row.innerHTML =
+          '<div style="flex:1 1 260px; min-width:0;"><p style="margin:0; font-weight:bold; font-size:0.9rem;">' + item.statement + '</p><p class="cr-fb cr-hidden" data-t2-fb="' + idx + '"></p></div>' +
+          '<div style="display:flex; gap:0.4rem;">' +
+            '<button type="button" class="cr-tf-btn" data-t2-btn="' + idx + '-true">Верно</button>' +
+            '<button type="button" class="cr-tf-btn" data-t2-btn="' + idx + '-false">Неверно</button>' +
+          '</div>';
+        row.querySelector('[data-t2-btn="' + idx + '-true"]').addEventListener("click", function() {
+          task2Answers[idx] = true;
+          row.querySelectorAll(".cr-tf-btn").forEach(function(x) { x.classList.remove("is-selected"); });
+          this.classList.add("is-selected");
+        });
+        row.querySelector('[data-t2-btn="' + idx + '-false"]').addEventListener("click", function() {
+          task2Answers[idx] = false;
+          row.querySelectorAll(".cr-tf-btn").forEach(function(x) { x.classList.remove("is-selected"); });
+          this.classList.add("is-selected");
+        });
+        c.appendChild(row);
+      });
+    }
+
+    function checkTask2() {
+      var score = 0;
+      TASK2_DATA.forEach(function(item, idx) {
+        var row = qs('[data-t2-row="' + idx + '"]');
+        var fb = qs('[data-t2-fb="' + idx + '"]');
+        row.classList.remove("is-correct", "is-wrong");
+        fb.classList.remove("cr-hidden", "ok", "err");
+        if (task2Answers[idx] === item.isTrue) {
+          score++; row.classList.add("is-correct"); fb.classList.add("ok"); fb.textContent = "✓ Верно! " + item.explanation;
+        } else {
+          row.classList.add("is-wrong"); fb.classList.add("err"); fb.textContent = "✗ Ошибка. " + item.explanation;
+        }
+      });
+      var badge = qs('[data-el="score-t2"]');
+      if (badge) badge.textContent = score + " / " + TASK2_DATA.length;
+      return score;
+    }
+
+    function initTask3Order() {
+      task3CurrentItems = [TASK3_CORRECT_ORDER[2], TASK3_CORRECT_ORDER[0], TASK3_CORRECT_ORDER[4], TASK3_CORRECT_ORDER[1], TASK3_CORRECT_ORDER[3]];
+    }
+
+    function renderTask3(checked) {
+      var c = qs('[data-el="task3-container"]');
+      if (!c) return;
+      c.innerHTML = "";
+      task3CurrentItems.forEach(function(item, idx) {
+        var row = document.createElement("div");
+        row.className = "cr-order-row" + (checked ? (item.id === idx + 1 ? " is-correct" : " is-wrong") : "");
+        row.innerHTML =
+          '<div style="display:flex; align-items:center; gap:0.65rem; min-width:0; flex:1;"><span class="cr-order-num">' + (idx + 1) + '</span><span style="font-size:0.9rem;">' + item.text + '</span></div>' +
+          '<div style="display:flex; gap:0.3rem;">' +
+            '<button type="button" class="cr-btn-ghost" data-move="up" ' + (idx === 0 ? "disabled" : "") + '><i class="fa-solid fa-arrow-up"></i></button>' +
+            '<button type="button" class="cr-btn-ghost" data-move="down" ' + (idx === task3CurrentItems.length - 1 ? "disabled" : "") + '><i class="fa-solid fa-arrow-down"></i></button>' +
+          '</div>';
+        row.querySelector('[data-move="up"]').addEventListener("click", function() {
+          if (idx === 0) return;
+          var t = task3CurrentItems[idx]; task3CurrentItems[idx] = task3CurrentItems[idx - 1]; task3CurrentItems[idx - 1] = t;
+          renderTask3(false);
+        });
+        row.querySelector('[data-move="down"]').addEventListener("click", function() {
+          if (idx === task3CurrentItems.length - 1) return;
+          var t = task3CurrentItems[idx]; task3CurrentItems[idx] = task3CurrentItems[idx + 1]; task3CurrentItems[idx + 1] = t;
+          renderTask3(false);
+        });
+        c.appendChild(row);
+      });
+    }
+
+    function checkTask3() {
+      var score = 0;
+      task3CurrentItems.forEach(function(item, idx) { if (item.id === idx + 1) score++; });
+      renderTask3(true);
+      var badge = qs('[data-el="score-t3"]');
+      if (badge) badge.textContent = score + " / " + TASK3_CORRECT_ORDER.length;
+      return score;
+    }
+
+    function initTask4Options() {
+      task4ShuffledOptions = TASK4_DATA.map(function(item) {
+        return shuffleArray(item.options);
+      });
+    }
+
+    function renderTask4() {
+      var c = qs('[data-el="task4-container"]');
+      if (!c) return;
+      c.innerHTML = "";
+      TASK4_DATA.forEach(function(item, idx) {
+        var row = document.createElement("div");
+        row.className = "cr-q-block";
+        row.setAttribute("data-t4-row", String(idx));
+        row.appendChild(document.createTextNode(item.before + " "));
+        if (task4Mode === "select") {
+          var dd = createCustomDropdown(task4ShuffledOptions[idx] || item.options, task4UserValues[idx] || "", function(val) {
+            task4UserValues[idx] = val;
+          });
+          row.appendChild(dd);
+        } else {
+          var inp = document.createElement("input");
+          inp.type = "text";
+          inp.className = "cr-gap-input cr-ru-normal";
+          inp.value = task4UserValues[idx] || "";
+          inp.placeholder = "впишите слово...";
+          inp.addEventListener("input", function() { task4UserValues[idx] = inp.value; });
+          row.appendChild(inp);
+        }
+        row.appendChild(document.createTextNode(" " + item.after + " "));
+        var fb = document.createElement("span");
+        fb.className = "cr-fb cr-hidden";
+        fb.setAttribute("data-t4-fb", String(idx));
+        row.appendChild(fb);
+        c.appendChild(row);
+      });
+    }
+
+    function checkTask4() {
+      var score = 0;
+      TASK4_DATA.forEach(function(item, idx) {
+        var row = qs('[data-t4-row="' + idx + '"]');
+        var fb = qs('[data-t4-fb="' + idx + '"]');
+        var u = (task4UserValues[idx] || "").trim().toLowerCase().replace(/ё/g, "е");
+        var a = item.answer.trim().toLowerCase().replace(/ё/g, "е");
+        row.classList.remove("is-correct", "is-wrong");
+        fb.classList.remove("cr-hidden", "ok", "err");
+        if (u === a) {
+          score++; row.classList.add("is-correct"); fb.classList.add("ok"); fb.textContent = "✓ Верно";
+        } else {
+          row.classList.add("is-wrong"); fb.classList.add("err"); fb.textContent = "Правильный ответ: «" + item.answer + "»";
+        }
+      });
+      var badge = qs('[data-el="score-t4"]');
+      if (badge) badge.textContent = score + " / " + TASK4_DATA.length;
+      return score;
+    }
+
+    // =========================================================================
+    // ЭКСПОРТ PDF / DOCX / XLSX
+    // =========================================================================
+    function exportTasksToPDF() {
+      var content = [
+        { text: 'ЗАДАНИЯ К ТЕКСТУ: "' + STORY_TITLE + '"', fontSize: 15, bold: true, color: "#26008C", margin: [0, 0, 0, 12] },
+        { text: "1. Выберите правильный вариант ответа", fontSize: 12, bold: true, color: "#26008C", margin: [0, 8, 0, 6] }
+      ];
+      TASK1_DATA.forEach(function(item, qIdx) {
+        var sel = qs('input[name="cr_t1_' + qIdx + '"]:checked');
+        content.push({ text: item.q + " → " + (sel ? item.options[Number(sel.value)] : "— (ответ не выбран)"), fontSize: 10, margin: [0, 0, 0, 5] });
+      });
+      content.push({ text: "2. Верно или неверно?", fontSize: 12, bold: true, color: "#26008C", margin: [0, 10, 0, 6] });
+      TASK2_DATA.forEach(function(item, idx) {
+        var v = task2Answers[idx];
+        content.push({ text: item.statement + " → " + (v === true ? "Верно" : (v === false ? "Неверно" : "— (ответ не выбран)")), fontSize: 10, margin: [0, 0, 0, 5] });
+      });
+      content.push({ text: "3. Восстановите правильный порядок событий", fontSize: 12, bold: true, color: "#26008C", margin: [0, 10, 0, 6] });
+      task3CurrentItems.forEach(function(item, idx) {
+        content.push({ text: (idx + 1) + ". " + item.text, fontSize: 10, margin: [0, 0, 0, 4] });
+      });
+      content.push({ text: "4. Восстановите фразы", fontSize: 12, bold: true, color: "#26008C", margin: [0, 10, 0, 6] });
+      TASK4_DATA.forEach(function(item, idx) {
+        var w = (task4UserValues[idx] || "").trim() || "__________";
+        content.push({ text: item.before + " " + w + " " + item.after, fontSize: 10, margin: [0, 0, 0, 5] });
+      });
+      pdfMake.createPdf({ content: content, defaultStyle: { font: "Roboto" } }).download("Rezultaty_Poezdka_v_Suzdal.pdf");
+      showToast("Результаты заданий скачаны в PDF!", false);
+    }
+
+    function exportVocabPDF() {
+      if (!vocabList.length) { showToast("Словарь пуст! Сначала добавьте слова из текста.", false); return; }
+      var body = [[
+        { text: "№", bold: true, color: "#fff", alignment: "center" },
+        { text: "Начальная форма", bold: true, color: "#fff" },
+        { text: "Контекст из текста", bold: true, color: "#fff" },
+        { text: "Перевод / Значение", bold: true, color: "#fff" }
+      ]];
+      vocabList.forEach(function(it, i) {
+        var runs = splitContextSegments(it.context, it.originalForms || [], it.word).map(function(s) {
+          return { text: s.text, bold: s.bold, color: s.bold ? "#18181b" : "#52525b" };
+        });
+        body.push([
+          { text: String(i + 1), alignment: "center", fontSize: 10 },
+          { text: it.word || "—", bold: true, color: "#26008C", fontSize: 11 },
+          { text: runs, fontSize: 9.5 },
+          { text: it.translation || "", fontSize: 11 }
+        ]);
+      });
+      pdfMake.createPdf({
+        pageSize: "A4",
+        pageMargins: [40, 45, 40, 45],
+        content: [
+          { text: 'СЛОВАРЬ: "' + STORY_TITLE + '"', fontSize: 16, bold: true, color: "#26008C", margin: [0, 0, 0, 14] },
+          {
+            table: { headerRows: 1, widths: [28, 115, "*", 130], body: body },
+            layout: {
+              fillColor: function(r) { return r === 0 ? "#26008C" : (r % 2 === 0 ? "#f8f7fc" : null); },
+              hLineColor: function() { return "#d4d0e6"; },
+              vLineColor: function() { return "#d4d0e6"; },
+              paddingLeft: function() { return 8; },
+              paddingRight: function() { return 8; },
+              paddingTop: function() { return 6; },
+              paddingBottom: function() { return 6; }
+            }
+          }
+        ],
+        defaultStyle: { font: "Roboto" }
+      }).download("Slovar_Poezdka_v_Suzdal.pdf");
+      showToast("Файл PDF успешно сформирован!", false);
+    }
+
+    function exportVocabDOCX() {
+      if (!vocabList.length) { showToast("Словарь пуст! Сначала добавьте слова из текста.", false); return; }
+      try {
+        var d = window.docx;
+        var SZ = 28;
+        var headerRow = new d.TableRow({
+          tableHeader: true,
+          children: [
+            { text: "№", w: 8, align: d.AlignmentType.CENTER },
+            { text: "Начальная форма", w: 22 },
+            { text: "Контекст из текста", w: 42 },
+            { text: "Перевод / Значение", w: 28 }
+          ].map(function(col) {
+            return new d.TableCell({
+              width: { size: col.w, type: d.WidthType.PERCENTAGE },
+              shading: { fill: "26008C", type: d.ShadingType.CLEAR },
+              children: [new d.Paragraph({ alignment: col.align, children: [new d.TextRun({ text: col.text, bold: true, color: "FFFFFF", size: SZ })] })]
+            });
+          })
+        });
+        var dataRows = vocabList.map(function(it, i) {
+          var fill = i % 2 === 1 ? "F8F7FC" : "FFFFFF";
+          var ctxRuns = splitContextSegments(it.context, it.originalForms || [], it.word).map(function(s) {
+            return new d.TextRun({ text: s.text, size: SZ, bold: s.bold });
+          });
+          return new d.TableRow({
+            children: [
+              new d.TableCell({ shading: { fill: fill, type: d.ShadingType.CLEAR }, children: [new d.Paragraph({ alignment: d.AlignmentType.CENTER, children: [new d.TextRun({ text: String(i + 1), size: SZ })] })] }),
+              new d.TableCell({ shading: { fill: fill, type: d.ShadingType.CLEAR }, children: [new d.Paragraph({ children: [new d.TextRun({ text: it.word || "—", bold: true, color: "26008C", size: SZ })] })] }),
+              new d.TableCell({ shading: { fill: fill, type: d.ShadingType.CLEAR }, children: [new d.Paragraph({ children: ctxRuns })] }),
+              new d.TableCell({ shading: { fill: fill, type: d.ShadingType.CLEAR }, children: [new d.Paragraph({ children: [new d.TextRun({ text: it.translation || "", size: SZ })] })] })
+            ]
+          });
+        });
+        var doc = new d.Document({
+          sections: [{
+            children: [
+              new d.Paragraph({ spacing: { after: 200 }, children: [new d.TextRun({ text: 'СЛОВАРЬ: "' + STORY_TITLE + '"', bold: true, size: SZ, color: "26008C" })] }),
+              new d.Table({ width: { size: 100, type: d.WidthType.PERCENTAGE }, rows: [headerRow].concat(dataRows) })
+            ]
+          }]
+        });
+        d.Packer.toBlob(doc).then(function(blob) {
+          triggerDownload(blob, "Slovar_Poezdka_v_Suzdal.docx");
+          showToast("Файл DOCX успешно скачан!", false);
+        });
+      } catch (err) {
+        showToast("Ошибка при создании DOCX файла", false);
+      }
+    }
+
+    function exportVocabXLSX() {
+      if (!vocabList.length) { showToast("Словарь пуст! Сначала добавьте слова из текста.", false); return; }
+      var border = {
+        top: { style: "thin", color: { rgb: "000000" } },
+        bottom: { style: "thin", color: { rgb: "000000" } },
+        left: { style: "thin", color: { rgb: "000000" } },
+        right: { style: "thin", color: { rgb: "000000" } }
+      };
+      var baseFont = { name: "Calibri", sz: 12, color: { rgb: "000000" } };
+      var boldFont = { name: "Calibri", sz: 12, bold: true, color: { rgb: "000000" } };
+      var ws = {};
+      ws["A1"] = { v: 'СЛОВАРЬ: "' + STORY_TITLE + '"', t: "s", s: { font: baseFont, alignment: { horizontal: "center", vertical: "center" } } };
+      ws["B1"] = { v: "", t: "s" }; ws["C1"] = { v: "", t: "s" }; ws["D1"] = { v: "", t: "s" };
+
+      [
+        { col: "A", text: "№", align: "center" },
+        { col: "B", text: "Начальная форма", align: "left" },
+        { col: "C", text: "Контекст из текста", align: "left" },
+        { col: "D", text: "Перевод / Значение", align: "left" }
+      ].forEach(function(h) {
+        ws[h.col + "3"] = { v: h.text, t: "s", s: { font: boldFont, border: border, alignment: { horizontal: h.align, vertical: "bottom" } } };
+      });
+
+      var rowHeights = [{ hpt: 22 }, { hpt: 18 }, { hpt: 22 }];
+      vocabList.forEach(function(it, i) {
+        var r = i + 4;
+        var segs = splitContextSegments(it.context, it.originalForms || [], it.word);
+        var plain = segs.map(function(s) { return s.text; }).join("");
+        ws["A" + r] = { v: i + 1, t: "n", s: { font: baseFont, border: border, alignment: { horizontal: "center", vertical: "bottom" } } };
+        ws["B" + r] = { v: it.word || "", t: "s", s: { font: boldFont, border: border, alignment: { horizontal: "left", vertical: "bottom", wrapText: true } } };
+        ws["C" + r] = {
+          v: plain, t: "s",
+          r: segs.map(function(s) { return { t: s.text, s: { font: { name: "Calibri", sz: 12, bold: s.bold, color: { rgb: "000000" } } } }; }),
+          s: { font: baseFont, border: border, alignment: { horizontal: "left", vertical: "bottom", wrapText: true } }
+        };
+        ws["D" + r] = { v: it.translation || "", t: "s", s: { font: baseFont, border: border, alignment: { horizontal: "left", vertical: "bottom", wrapText: true } } };
+        rowHeights.push({ hpt: Math.max(22, Math.max(1, Math.ceil(plain.length / 58)) * 18 + 6) });
+      });
+
+      ws["!ref"] = "A1:D" + (vocabList.length + 3);
+      ws["!merges"] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 3 } }];
+      ws["!cols"] = [{ wch: 6 }, { wch: 24 }, { wch: 62 }, { wch: 28 }];
+      ws["!rows"] = rowHeights;
+
+      var wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Словарь");
+      XLSX.writeFile(wb, "Slovar_Poezdka_v_Suzdal.xlsx");
+      showToast("Файл XLSX успешно скачан!", false);
+    }
+
+    // =========================================================================
+    // ПРИВЯЗКА СОБЫТИЙ
+    // =========================================================================
+    qsa(".cr-tab-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() { switchTab(btn.getAttribute("data-tab")); });
+    });
+
+    qsa("[data-action]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var act = btn.getAttribute("data-action");
+        if (act === "font-dec") setFontSize(currentFontSize - 2);
+        else if (act === "font-inc") setFontSize(currentFontSize + 2);
+        else if (act === "toggle-sound") {
+          soundEnabled = !soundEnabled;
+          qs('[data-el="sound-label"]').textContent = soundEnabled ? "Звук вкл." : "Без звука";
+          qs('[data-el="sound-icon"]').className = soundEnabled ? "fa-solid fa-volume-high" : "fa-solid fa-volume-xmark";
+          if (soundEnabled) playPageFlipSound();
+        }
+        else if (act === "prev-page") {
+          if (currentPageIndex > 0) { currentPageIndex--; playPageFlipSound(); renderStoryPage("prev"); }
+        }
+        else if (act === "next-page") {
+          if (currentPageIndex < PAGES.length - 1) { currentPageIndex++; playPageFlipSound(); renderStoryPage("next"); }
+        }
+        else if (act === "check-t1") checkTask1();
+        else if (act === "reset-t1") { renderTask1(); qs('[data-el="score-t1"]').textContent = "5 вопросов"; }
+        else if (act === "check-t2") checkTask2();
+        else if (act === "reset-t2") { renderTask2(); qs('[data-el="score-t2"]').textContent = "5 утверждений"; }
+        else if (act === "check-t3") checkTask3();
+        else if (act === "reset-t3") { initTask3Order(); renderTask3(false); qs('[data-el="score-t3"]').textContent = "5 событий"; }
+        else if (act === "t4-mode") {
+          task4Mode = btn.getAttribute("data-mode");
+          qsa('[data-action="t4-mode"]').forEach(function(b) { b.classList.toggle("is-active", b === btn); });
+          renderTask4();
+        }
+        else if (act === "check-t4") checkTask4();
+        else if (act === "reset-t4") {
+          task4UserValues = ["", "", "", "", ""];
+          initTask4Options();
+          renderTask4();
+          qs('[data-el="score-t4"]').textContent = "5 предложений";
+        }
+        else if (act === "check-all-tasks") {
+          var total = checkTask1() + checkTask2() + checkTask3() + checkTask4();
+          qs('[data-el="total-score-val"]').textContent = total + " / 20";
+          qs('[data-el="total-score-box"]').classList.remove("cr-hidden");
+          showToast("Общий результат: " + total + " из 20 баллов!", false);
+        }
+        else if (act === "reset-all-tasks") {
+          renderTask1(); renderTask2(); initTask3Order(); renderTask3(false);
+          task4UserValues = ["", "", "", "", ""]; initTask4Options(); renderTask4();
+          qs('[data-el="score-t1"]').textContent = "5 вопросов";
+          qs('[data-el="score-t2"]').textContent = "5 утверждений";
+          qs('[data-el="score-t3"]').textContent = "5 событий";
+          qs('[data-el="score-t4"]').textContent = "5 предложений";
+          qs('[data-el="total-score-box"]').classList.add("cr-hidden");
+        }
+        else if (act === "export-tasks-pdf") exportTasksToPDF();
+        else if (act === "add-word") {
+          vocabList.push({ id: Date.now() + Math.random(), word: "", originalForms: [], context: "Добавлено вручную", translation: "" });
+          saveVocab();
+        }
+        else if (act === "ask-clear-vocab") {
+          if (vocabList.length) qs('[data-el="clear-confirm-box"]').classList.remove("cr-hidden");
+        }
+        else if (act === "cancel-clear-vocab") qs('[data-el="clear-confirm-box"]').classList.add("cr-hidden");
+        else if (act === "confirm-clear-vocab") {
+          vocabList = []; qs('[data-el="clear-confirm-box"]').classList.add("cr-hidden"); saveVocab(); showToast("Словарь очищен", false);
+        }
+        else if (act === "export-vocab-pdf") exportVocabPDF();
+        else if (act === "export-vocab-docx") exportVocabDOCX();
+        else if (act === "export-vocab-xlsx") exportVocabXLSX();
+        else if (act === "go-to-text") switchTab("text");
+        else if (act === "go-to-vocab") switchTab("vocab");
+      });
+    });
+
+    // Клавиатура и свайпы для перелистывания страниц Storybook
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") { closeAllDropdowns(); return; }
+      var textPanel = qs('[data-panel="text"]');
+      if (!textPanel || textPanel.classList.contains("cr-hidden")) return;
+      var tag = document.activeElement ? document.activeElement.tagName : "";
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (e.key === "ArrowRight" && currentPageIndex < PAGES.length - 1) {
+        currentPageIndex++; playPageFlipSound(); renderStoryPage("next");
+      } else if (e.key === "ArrowLeft" && currentPageIndex > 0) {
+        currentPageIndex--; playPageFlipSound(); renderStoryPage("prev");
+      }
+    });
+
+    var bookCard = qs('[data-el="storybook-card"]');
+    if (bookCard) {
+      var touchStartX = 0, touchStartY = 0;
+      bookCard.addEventListener("touchstart", function(e) {
+        if (e.changedTouches && e.changedTouches.length > 0) {
+          touchStartX = e.changedTouches[0].screenX;
+          touchStartY = e.changedTouches[0].screenY;
+        }
+      }, { passive: true });
+      bookCard.addEventListener("touchend", function(e) {
+        if (e.changedTouches && e.changedTouches.length > 0) {
+          var dx = e.changedTouches[0].screenX - touchStartX;
+          var dy = e.changedTouches[0].screenY - touchStartY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+            if (dx < 0 && currentPageIndex < PAGES.length - 1) {
+              currentPageIndex++; playPageFlipSound(); renderStoryPage("next");
+            } else if (dx > 0 && currentPageIndex > 0) {
+              currentPageIndex--; playPageFlipSound(); renderStoryPage("prev");
+            }
+          }
+        }
+      }, { passive: true });
+    }
+
+    // Безопасное закрытие меню и защита попапа Tilda (ТОЛЬКО capture: false)
+    root.addEventListener("click", function(e) {
+      if (!e.target.closest(".cr-dropdown")) closeAllDropdowns();
+      e.stopPropagation();
+    }, false);
+
+    document.addEventListener("click", function(e) {
+      if (!e.target.closest(".cr-dropdown")) closeAllDropdowns();
+    });
+
+    // Инициализация
+    renderStoryTitle();
+    renderStoryPage(null);
+    updateVocabUI();
+    renderTask1();
+    renderTask2();
+    initTask3Order();
+    renderTask3(false);
+    initTask4Options();
+    renderTask4();
+  }
+
+  function bootAll() {
+    document.querySelectorAll(".cr-widget").forEach(initWidget);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootAll);
+  } else {
+    bootAll();
+  }
+})();
+</script>
+</body>
+</html>
